@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Radar de suscripciones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+button{font-family:inherit;cursor:pointer}
+.num{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-0.02em}
+</style>
+</helmet>
+<div style="width:390px;height:1040px;position:relative;overflow:hidden;background:#F3F4F6;font-family:Inter,system-ui,sans-serif;color:#111827;box-sizing:border-box">
+<div style="padding:40px 20px 100px;display:flex;flex-direction:column;gap:12px">
+
+<a href="Plan.dc.html" style="height:44px;display:flex;align-items:center;gap:4px;font-size:16px;color:#0F766E;font-weight:500;align-self:flex-start"><span aria-hidden="true" style="font-size:22px">‹</span> Plan</a>
+<h1 style="margin:-6px 0 0;font-size:28px;font-weight:700">Radar de suscripciones</h1>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:18px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<div><div style="font-size:12px;color:#4B5563">Al mes</div><div class="num" style="font-size:18px;font-weight:700;margin-top:2px">$ 240.100</div></div>
+<div><div style="font-size:12px;color:#4B5563">Al año</div><div class="num" style="font-size:18px;font-weight:700;margin-top:2px">$ 2,88 M</div></div>
+<div><div style="font-size:12px;color:#4B5563">Si cancelas</div><div class="num" style="font-size:18px;font-weight:700;margin-top:2px;color:#15803D">{{saving}}</div></div>
+</div>
+
+<div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#9A3412;margin-top:4px">
+<span style="width:10px;height:10px;border-radius:5px;background:#EA580C"></span>Para revisar · 3
+</div>
+<sc-for list="{{unknown}}" as="s" hint-placeholder-count="3">
+<div style="background:#fff;border:1px solid #FED7AA;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;gap:10px">
+<div style="min-width:0"><div style="font-size:14px;font-weight:700;font-family:ui-monospace,Menlo,monospace">{{s.name}}</div><div style="font-size:12px;color:#4B5563;margin-top:3px">{{s.meta}}</div></div>
+<div class="num" style="font-size:15px;font-weight:600;white-space:nowrap">{{s.amount}}</div>
+</div>
+<div style="display:flex;gap:8px">
+<button onClick="{{s.keep}}" style="{{s.keepStyle}}">Es mía, mantener</button>
+<button onClick="{{s.cancel}}" style="{{s.cancelStyle}}">Cancelar</button>
+</div>
+</div>
+</sc-for>
+
+<div style="font-size:14px;font-weight:700;color:#374151;margin-top:4px">Conocidas · 5</div>
+<div style="background:#fff;border-radius:18px;border:1px solid #E5E7EB">
+<sc-for list="{{known}}" as="k" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid #F3F4F6">
+<div style="flex:1"><div style="font-size:14px;font-weight:600">{{k.name}}</div><div style="font-size:12px;color:#4B5563">{{k.meta}}</div></div>
+<div class="num" style="font-size:14px;font-weight:600">{{k.amount}}</div>
+</div>
+</sc-for>
+</div>
+
+</div>
+
+<nav style="position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid #E5E7EB;display:flex;justify-content:space-around;padding-top:8px;box-sizing:border-box">
+<a href="Main.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#4B5563;min-width:60px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+<a href="Movimientos.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#4B5563;min-width:60px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Movimientos</a>
+<a href="Fijos.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#4B5563;min-width:60px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Fijos</a>
+<a href="Creditos.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#4B5563;min-width:60px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Créditos</a>
+<a href="Plan.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#0F766E;min-width:60px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Plan</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { d: {} }; }
+  renderVals() {
+    const fmt = v => '$ ' + v.toLocaleString('es-CO');
+    const U = [
+      { id: 'a', name: 'APLICACIONES VARIAS', v: 58900, meta: '12 cobros en el año · varias apps distintas' },
+      { id: 'b', name: 'APPLE.COM/BILL', v: 31800, meta: '24 cobros en el año · unas 2 suscripciones al mes' },
+      { id: 'c', name: 'PRIME VIDEO', v: 14900, meta: 'Ya pagas Amazon Prime aparte · posible doble cobro' }
+    ];
+    const d = this.state.d;
+    let save = 0;
+    const btn = on => 'flex:1;height:40px;border-radius:12px;font-size:13px;font-weight:600;';
+    const unknown = U.map(u => {
+      if (d[u.id] === 'cancel') save += u.v;
+      return {
+        name: u.name, meta: u.meta, amount: fmt(u.v),
+        keep: () => this.setState({ d: { ...d, [u.id]: 'keep' } }),
+        cancel: () => this.setState({ d: { ...d, [u.id]: 'cancel' } }),
+        keepStyle: btn() + (d[u.id] === 'keep' ? 'background:#0F766E;color:#fff;border:0' : 'background:#fff;color:#374151;border:1px solid #D1D5DB'),
+        cancelStyle: btn() + (d[u.id] === 'cancel' ? 'background:#B91C1C;color:#fff;border:0' : 'background:#FEF2F2;color:#991B1B;border:1px solid #FECACA')
+      };
+    });
+    const known = [
+      { name: 'Google / YouTube', v: 22900, meta: '13 cobros en el año' },
+      { name: 'Netflix', v: 38900, meta: '12 cobros en el año' },
+      { name: 'Microsoft', v: 24900, meta: '8 cobros en el año' },
+      { name: 'Disney+', v: 27900, meta: '9 cobros en el año' },
+      { name: 'Amazon Prime', v: 19900, meta: '11 cobros en el año' }
+    ].map(k => ({ ...k, amount: fmt(k.v) }));
+    return { unknown, known, saving: fmt(save) };
+  }
+}
+</script>
+</body>
+</html>

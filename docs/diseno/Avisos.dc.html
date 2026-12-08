@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Avisos y notificaciones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:1100px;position:relative;overflow:hidden;background:#1E293B;font-family:Inter,system-ui,sans-serif;color:#F8FAFC;box-sizing:border-box">
+<div style="padding:36px 14px 20px;display:flex;flex-direction:column;gap:8px">
+
+<div style="padding:0 6px">
+<h1 style="margin:0;font-size:26px;font-weight:700">Así te aviso</h1>
+<div style="font-size:13px;color:#CBD5E1;margin-top:2px">Ejemplos de notificaciones en tu iPhone</div>
+</div>
+
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="7">
+<div style="background:rgba(248,250,252,0.94);color:#0F172A;border-radius:20px;padding:9px 14px;display:flex;gap:11px;align-items:flex-start">
+<div style="width:36px;height:36px;border-radius:9px;background:#0F3D3A;display:flex;align-items:center;justify-content:center;flex:none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>
+</div>
+<div style="flex:1;min-width:0">
+<div style="font-size:11px;font-weight:600;letter-spacing:0.04em;color:#475569;text-transform:uppercase">Cuentia</div>
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:700">{{n.title}}</span><span style="font-size:12px;color:#475569;white-space:nowrap">{{n.time}}</span></div>
+<div style="font-size:13px;line-height:1.35;margin-top:2px;color:#1E293B">{{n.body}}</div>
+</div>
+</div>
+</sc-for>
+
+<div style="background:#0F172A;border:1px solid #334155;border-radius:18px;padding:6px 14px;margin-top:4px">
+<div style="font-size:14px;font-weight:700;padding:8px 0 4px">Qué avisos quieres</div>
+<sc-for list="{{prefs}}" as="p" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;padding:6px 0;border-top:1px solid #1E293B">
+<div style="flex:1"><div style="font-size:14px;font-weight:600">{{p.name}}</div><div style="font-size:12px;color:#94A3B8">{{p.detail}}</div></div>
+<button onClick="{{p.toggle}}" role="switch" aria-checked="{{p.on}}" aria-label="{{p.name}}" style="{{p.track}}"><span style="width:27px;height:27px;border-radius:14px;background:#fff"></span></button>
+</div>
+</sc-for>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { on: { gasto: true, topes: true, corte: true, fijos: true, abonos: true } }; }
+  renderVals() {
+    const notes = [
+      { title: 'Gasto registrado', time: 'ahora', body: '$ 38.500 en Restaurante Plaza · Restaurantes. Toca para cambiar la tienda o la categoría.' },
+      { title: 'Ojo con la tarjeta', time: 'hace 2 h', body: 'Llevas $ 1.600.000 de $ 2.000.000. Te quedan $ 400.000 y faltan 15 días para el corte del 30.' },
+      { title: 'Se acerca el corte', time: 'ayer', body: 'Tu MasterCard corta en 3 días. Este ciclo llevas $ 1.900.000: paga el total para no pagar intereses.' },
+      { title: 'Restaurantes al 80%', time: 'sáb', body: 'Este mes llevas $ 480.000 de $ 600.000 en restaurantes y cafés. Este fin de semana van $ 150.000.' },
+      { title: 'Arriendo pagado', time: '4 dic', body: 'Marqué Arriendo $ 1.500.000 como pagado. Te faltan 4 gastos fijos este mes.' },
+      { title: 'Cobro que no reconozco', time: '3 dic', body: 'APPLE.COM/BILL $ 17.900 en tu MasterCard. ¿Es tuyo? Revísalo en el radar de suscripciones.' },
+      { title: '¿Es un abono de papá?', time: '25 nov', body: 'Entraron $ 500.000 por consignación a tu cuenta. Toca para sumarlo al préstamo.' }
+    ];
+    const P = [
+      ['gasto', 'Cada gasto nuevo', 'Con la tienda y la categoría para corregir'],
+      ['topes', 'Topes', 'Al 50%, 80% y 100%, y cuánto te queda'],
+      ['corte', 'Corte de la tarjeta', '7 y 3 días antes, con lo que llevas'],
+      ['fijos', 'Fijos y suscripciones', 'Pagos hechos, vencimientos y cobros raros'],
+      ['abonos', 'Préstamos', 'Cuando entra plata que puede ser un abono']
+    ];
+    const on = this.state.on;
+    const prefs = P.map(([id, name, detail]) => ({ name, detail, on: !!on[id],
+      toggle: () => this.setState({ on: { ...on, [id]: !on[id] } }),
+      track: 'width:51px;height:31px;border-radius:16px;border:0;padding:2px;flex:none;display:flex;' + (on[id] ? 'background:#16A34A;justify-content:flex-end' : 'background:#475569;justify-content:flex-start') }));
+    return { notes, prefs };
+  }
+}
+</script>
+</body>
+</html>

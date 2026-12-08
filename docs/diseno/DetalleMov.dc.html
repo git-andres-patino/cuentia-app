@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Editar movimiento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.num{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-0.02em}
+</style>
+</helmet>
+<div style="width:390px;height:1100px;position:relative;overflow:hidden;background:#F3F4F6;font-family:Inter,system-ui,sans-serif;color:#111827;box-sizing:border-box">
+<div style="padding:40px 20px 24px;display:flex;flex-direction:column;gap:12px">
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+<a href="Movimientos.dc.html" style="height:44px;display:flex;align-items:center;gap:4px;font-size:16px;color:#0F766E;font-weight:500"><span aria-hidden="true" style="font-size:22px">‹</span> Movimientos</a>
+<a href="Movimientos.dc.html" style="height:44px;display:flex;align-items:center;font-size:16px;color:#0F766E;font-weight:700">Guardar</a>
+</div>
+
+<div style="text-align:center">
+<div class="num" style="font-size:36px;font-weight:700">−$ 38.500</div>
+<div style="font-size:13px;color:#4B5563">5 dic 2026 · 15:31 · MasterCard *9876 · llegó por SMS</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden">
+<svg width="350" height="150" viewBox="0 0 350 150" role="img" aria-label="Mapa del lugar de la compra" style="display:block">
+<rect width="350" height="150" fill="#E8EEE4"/>
+<rect x="210" y="18" width="110" height="70" rx="6" fill="#D9D3EA"/>
+<path d="M0 105 L350 92" stroke="#fff" stroke-width="14"/><path d="M120 0 L150 150" stroke="#fff" stroke-width="10"/><path d="M0 40 L350 30" stroke="#fff" stroke-width="7"/>
+<path d="M260 150 C 255 120 240 100 230 92" stroke="#F8D77A" stroke-width="8" fill="none"/>
+<circle cx="245" cy="55" r="40" fill="#0F766E" opacity="0.12"/>
+<path d="M245 30 c-11 0-19 8-19 18 0 14 19 31 19 31 s19-17 19-31 c0-10-8-18-19-18z" fill="#DC2626"/><circle cx="245" cy="48" r="7" fill="#fff"/>
+<text x="216" y="104" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#374151">C.C. Plaza Ejemplo</text>
+</svg>
+<div style="padding:10px 14px;font-size:12px;color:#4B5563">Estabas aquí cuando pagaste · Ciudad Ejemplo</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+<label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#374151">Tienda
+<input value="{{store}}" onChange="{{onStore}}" aria-label="Nombre de la tienda" style="height:44px;border-radius:12px;border:1px solid #D1D5DB;background:#F9FAFB;font-size:16px;font-weight:600;padding:0 12px;box-sizing:border-box;color:#111827"></label>
+<div style="font-size:12px;color:#4B5563">El banco la llamó “Restaurante Plaza”. Cerca de ti había:</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{nearby}}" as="s" hint-placeholder-count="3"><button onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button></sc-for>
+</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:13px;color:#374151">Categoría</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="12"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding-top:6px;border-top:1px solid #F3F4F6">
+<div style="flex:1;font-size:13px">Usar siempre para esta tienda</div>
+<button onClick="{{toggleRemember}}" role="switch" aria-checked="{{remember}}" aria-label="Usar siempre para esta tienda" style="{{track}}"><span style="width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></button>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<a href="Prestamos.dc.html" style="height:44px;border-radius:12px;border:1px solid #D1D5DB;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#374151">Fue un préstamo</a>
+<button style="height:44px;border-radius:12px;border:1px solid #FECACA;background:#FEF2F2;font-size:13px;font-weight:600;color:#991B1B">No es gasto mío</button>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { store: 'Restaurante · Plaza Ejemplo', cat: 'rest', remember: true }; }
+  renderVals() {
+    const st = this.state;
+    const C = [['rest','Comida y restaurantes'],['merc','Mercado'],['domi','Domicilios'],['trans','Transporte'],['ropa','Ropa y cuidado'],['viaj','Viajes y paseos'],['online','Compras online'],['subs','Suscripciones'],['salud','Salud y seguros'],['hogar','Hogar'],['serv','Servicios'],['otros','Otros']];
+    const cats = C.map(([id, label]) => ({ label, on: st.cat === id, pick: () => this.setState({ cat: id }),
+      style: 'min-height:40px;border-radius:12px;font-size:12px;font-weight:600;padding:4px 6px;line-height:1.2;' + (st.cat === id ? 'background:#0F766E;color:#fff;border:0' : 'background:#F9FAFB;color:#374151;border:1px solid #D1D5DB') }));
+    const N = ['Restaurante · Plaza Ejemplo', 'Crepes & Waffles · Plaza Ejemplo', 'Supermercado Plaza Ejemplo'];
+    const nearby = N.map(label => ({ label, pick: () => this.setState({ store: label }),
+      style: 'height:34px;padding:0 12px;border-radius:17px;font-size:12px;font-weight:600;' + (st.store === label ? 'background:#ECFDF5;color:#065F46;border:1px solid #6EE7B7' : 'background:#fff;color:#374151;border:1px solid #D1D5DB') }));
+    return {
+      store: st.store, onStore: e => this.setState({ store: e.target.value }),
+      cats, nearby, remember: st.remember,
+      toggleRemember: () => this.setState({ remember: !st.remember }),
+      track: 'width:51px;height:31px;border-radius:16px;border:0;padding:2px;flex:none;display:flex;' + (st.remember ? 'background:#16A34A;justify-content:flex-end' : 'background:#D1D5DB;justify-content:flex-start')
+    };
+  }
+}
+</script>
+</body>
+</html>

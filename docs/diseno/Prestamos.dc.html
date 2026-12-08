@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Préstamos que hiciste</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.num{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-0.02em}
+</style>
+</helmet>
+<div style="width:390px;height:1100px;position:relative;overflow:hidden;background:#F3F4F6;font-family:Inter,system-ui,sans-serif;color:#111827;box-sizing:border-box">
+<div style="padding:40px 20px 24px;display:flex;flex-direction:column;gap:12px">
+
+<a href="Ahorros.dc.html" style="height:44px;display:flex;align-items:center;gap:4px;font-size:16px;color:#0F766E;font-weight:500;align-self:flex-start"><span aria-hidden="true" style="font-size:22px">‹</span> Ahorros</a>
+<h1 style="margin:-6px 0 0;font-size:28px;font-weight:700">Préstamos</h1>
+
+<div style="background:#0F3D3A;color:#fff;border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<div><div style="font-size:12px;color:#A7D3CE">Te deben</div><div class="num" style="font-size:24px;font-weight:700;margin-top:2px">{{owed}}</div></div>
+<div><div style="font-size:12px;color:#A7D3CE">Ya te pagaron</div><div class="num" style="font-size:24px;font-weight:700;margin-top:2px;color:#5EEAD4">{{paid}}</div></div>
+</div>
+
+<sc-for list="{{loans}}" as="l" hint-placeholder-count="1">
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+<div style="min-width:0"><div style="font-size:16px;font-weight:700">{{l.name}}</div><div style="font-size:12px;color:#4B5563">{{l.concept}}</div></div>
+<div style="text-align:right"><div style="font-size:11px;color:#4B5563">Te debe</div><div class="num" style="font-size:18px;font-weight:700">{{l.owed}}</div></div>
+</div>
+<div style="height:8px;border-radius:4px;background:#F3F4F6;overflow:hidden"><div style="{{l.bar}}"></div></div>
+<div style="font-size:12px;color:#4B5563">{{l.progress}}</div>
+
+<div style="display:flex;flex-direction:column;border-top:1px solid #F3F4F6">
+<sc-for list="{{l.abonos}}" as="a" hint-placeholder-count="2">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F3F4F6;font-size:13px">
+<span><span style="font-weight:600">{{a.date}}</span><span style="color:#4B5563"> · {{a.how}}</span></span>
+<span class="num" style="font-weight:600;color:#15803D">+{{a.amount}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;gap:8px;align-items:center">
+<input value="{{l.draft}}" onChange="{{l.onDraft}}" inputmode="numeric" placeholder="Valor del abono" aria-label="Valor del abono" class="num" style="flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid #D1D5DB;background:#F9FAFB;font-size:15px;font-weight:600;padding:0 12px;box-sizing:border-box">
+<button onClick="{{l.addAbono}}" style="height:44px;padding:0 14px;border-radius:12px;border:0;background:#16A34A;color:#fff;font-size:14px;font-weight:600;white-space:nowrap">Agregar abono</button>
+</div>
+<div style="font-size:12px;color:#4B5563">Lo escribes a mano. Si llega una transferencia suya, la app te pregunta si es abono.</div>
+</div>
+</sc-for>
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{false}}">
+<div style="background:#fff;border:2px solid #5EEAD4;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:15px;font-weight:700">Nuevo préstamo</div>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#374151">A quién le prestaste
+<input value="{{newName}}" onChange="{{onNewName}}" placeholder="Ej: Mi hermana" style="height:44px;border-radius:12px;border:1px solid #D1D5DB;background:#F9FAFB;font-size:15px;padding:0 12px;box-sizing:border-box"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#374151">Para qué fue (opcional)
+<input value="{{newConcept}}" onChange="{{onNewConcept}}" placeholder="Ej: Arreglo del carro" style="height:44px;border-radius:12px;border:1px solid #D1D5DB;background:#F9FAFB;font-size:15px;padding:0 12px;box-sizing:border-box"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#374151">Cuánto le prestaste
+<input value="{{newValue}}" onChange="{{onNewValue}}" inputmode="numeric" placeholder="$ 0" class="num" style="height:44px;border-radius:12px;border:1px solid #D1D5DB;background:#F9FAFB;font-size:15px;font-weight:600;padding:0 12px;box-sizing:border-box"></label>
+<div style="display:flex;gap:8px">
+<button onClick="{{cancel}}" style="flex:1;height:44px;border-radius:12px;border:1px solid #D1D5DB;background:#fff;color:#374151;font-size:14px;font-weight:600">Cancelar</button>
+<button onClick="{{saveLoan}}" style="flex:1;height:44px;border-radius:12px;border:0;background:#0F766E;color:#fff;font-size:14px;font-weight:600">Guardar préstamo</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showAdd}}" hint-placeholder-val="{{true}}">
+<button onClick="{{openForm}}" style="height:50px;border-radius:16px;border:0;background:#0F766E;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+Agregar otro préstamo
+</button>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      loans: [{ id: 'papa', name: 'Papá', concept: 'Nevera y lavadora · MasterCard, 25 oct 2026', lent: 4000000,
+        abonos: [{ v: 1000000, date: '4 nov', how: 'transferencia' }, { v: 500000, date: '25 nov', how: 'consignación' }] }],
+      drafts: {}, showForm: false, newName: '', newConcept: '', newValue: ''
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const fmt = v => '$ ' + Math.round(v).toLocaleString('es-CO');
+    const num = t => parseInt(String(t).replace(/\D/g, ''), 10) || 0;
+    let owedAll = 0, paidAll = 0;
+    const loans = st.loans.map(l => {
+      const paid = l.abonos.reduce((a, b) => a + b.v, 0), owed = Math.max(0, l.lent - paid);
+      owedAll += owed; paidAll += paid;
+      const pct = l.lent ? Math.min(100, Math.round(paid / l.lent * 100)) : 0;
+      const draft = st.drafts[l.id] || '';
+      return {
+        name: l.name, concept: l.concept || 'Sin detalle', owed: fmt(owed),
+        progress: owed === 0 ? 'Pagado completo de ' + fmt(l.lent) : 'Ha pagado ' + fmt(paid) + ' de ' + fmt(l.lent) + ' · ' + pct + '%',
+        bar: 'width:' + pct + '%;height:100%;background:#16A34A',
+        abonos: l.abonos.length ? l.abonos.map(a => ({ date: a.date, how: a.how, amount: fmt(a.v) })) : [{ date: 'Sin abonos', how: 'todavía', amount: fmt(0) }],
+        draft: draft ? fmt(num(draft)) : '',
+        onDraft: e => this.setState({ drafts: { ...st.drafts, [l.id]: e.target.value } }),
+        addAbono: () => {
+          const v = num(draft); if (!v) return;
+          this.setState({ loans: st.loans.map(x => x.id === l.id ? { ...x, abonos: [...x.abonos, { v, date: '6 dic', how: 'a mano' }] } : x), drafts: { ...st.drafts, [l.id]: '' } });
+        }
+      };
+    });
+    return {
+      loans, owed: fmt(owedAll), paid: fmt(paidAll),
+      showForm: st.showForm, showAdd: !st.showForm,
+      newName: st.newName, newConcept: st.newConcept, newValue: st.newValue ? fmt(num(st.newValue)) : '',
+      onNewName: e => this.setState({ newName: e.target.value }),
+      onNewConcept: e => this.setState({ newConcept: e.target.value }),
+      onNewValue: e => this.setState({ newValue: e.target.value }),
+      openForm: () => this.setState({ showForm: true }),
+      cancel: () => this.setState({ showForm: false, newName: '', newConcept: '', newValue: '' }),
+      saveLoan: () => {
+        const v = num(st.newValue); if (!st.newName || !v) return;
+        this.setState({ loans: [...st.loans, { id: 'p' + Date.now(), name: st.newName, concept: st.newConcept, lent: v, abonos: [] }], showForm: false, newName: '', newConcept: '', newValue: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

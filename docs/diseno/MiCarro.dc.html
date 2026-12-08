@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi carro – meta y costos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+button{font-family:inherit;cursor:pointer}
+.num{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-0.02em}
+</style>
+</helmet>
+<div style="width:390px;height:1100px;position:relative;overflow:hidden;background:#F3F4F6;font-family:Inter,system-ui,sans-serif;color:#111827;box-sizing:border-box">
+<div style="padding:40px 20px 24px;display:flex;flex-direction:column;gap:10px">
+
+<a href="Plan.dc.html" style="height:44px;display:flex;align-items:center;gap:4px;font-size:16px;color:#0F766E;font-weight:500;align-self:flex-start"><span aria-hidden="true" style="font-size:22px">‹</span> Plan</a>
+<div style="margin-top:-6px">
+<h1 style="margin:0;font-size:28px;font-weight:700">Mi carro</h1>
+<div style="font-size:14px;color:#4B5563;margin-top:2px">Camioneta híbrida · meta 2027</div>
+</div>
+
+<div style="background:#0F3D3A;color:#fff;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
+<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#A7D3CE">Precio del carro
+<input value="{{priceText}}" onChange="{{onPrice}}" inputmode="numeric" aria-label="Precio del carro" class="num" style="width:150px;height:36px;border-radius:10px;border:1px solid #2F7A73;background:#1F5C57;color:#fff;font-size:15px;font-weight:600;text-align:right;padding:0 10px;box-sizing:border-box;outline:0"></label>
+<div style="font-size:13px;color:#A7D3CE;padding-top:8px;border-top:1px solid #1F5C57">Cuota inicial (30%)</div>
+<div class="num" style="font-size:30px;font-weight:700">{{down}}</div>
+<div style="height:10px;border-radius:5px;background:#1F5C57;overflow:hidden"><div style="{{barStyle}}"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#D1EAE7"><span>Llevas {{haveNow}} · {{pctLabel}}</span><span>Faltan {{missing}}</span></div>
+<div style="font-size:13px;color:#fff;padding-top:9px;border-top:1px solid #1F5C57">{{when}}</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="flex:1"><div style="font-size:14px;font-weight:600">Sumar las primas a la meta</div><div style="font-size:12px;color:#4B5563">Dic 2026 y jun 2027 van directo a la cuota inicial</div></div>
+<button onClick="{{togglePrima}}" role="switch" aria-checked="{{usePrima}}" aria-label="Sumar las primas a la meta" style="{{track}}"><span style="width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></button>
+</div>
+<label style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#374151">Cada prima (jun y dic)
+<input value="{{primaText}}" onChange="{{onPrima}}" inputmode="numeric" aria-label="Valor de cada prima" class="num" style="width:130px;height:34px;border-radius:10px;border:1px solid #D1D5DB;background:#F9FAFB;font-size:14px;font-weight:600;text-align:right;padding:0 10px;box-sizing:border-box"></label>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="font-size:15px;font-weight:600">Costo de tenerlo, al mes</div>
+<div style="display:flex;align-items:center;gap:6px">
+<button onClick="{{less}}" aria-label="Menos kilómetros" style="width:32px;height:32px;border-radius:16px;border:1px solid #D1D5DB;background:#fff;font-size:16px;color:#111827">−</button>
+<span class="num" style="font-size:13px;font-weight:600;min-width:84px;text-align:center">{{km}} km/mes</span>
+<button onClick="{{more}}" aria-label="Más kilómetros" style="width:32px;height:32px;border-radius:16px;border:1px solid #D1D5DB;background:#fff;font-size:16px;color:#111827">+</button>
+</div>
+</div>
+<div style="background:#fff;border-radius:18px;border:1px solid #E5E7EB">
+<sc-for list="{{costs}}" as="c" hint-placeholder-count="7">
+<div style="display:flex;align-items:center;gap:12px;padding:7px 16px;border-bottom:1px solid #F3F4F6">
+<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">{{c.name}}</div><div style="font-size:12px;color:#4B5563">{{c.meta}}</div></div>
+<div class="num" style="font-size:14px;font-weight:600;white-space:nowrap">{{c.amount}}</div>
+</div>
+</sc-for>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#F9FAFB;border-radius:0 0 18px 18px">
+<span style="font-size:14px;font-weight:700">Total al mes</span><span class="num" style="font-size:17px;font-weight:700">{{total}}</span>
+</div>
+</div>
+
+<a href="SimCarro.dc.html" style="height:48px;border-radius:16px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600">Simular crédito del carro <span aria-hidden="true">›</span></a>
+
+<div style="font-size:12px;color:#4B5563;line-height:1.4;padding:0 4px">Prima estimada con tu nómina de 2026. Gasolina a $ 16.251 el galón. Seguro, mantenimiento y llantas son estimados.</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { km: 1000, price: 112_000_000, prima: 3250000, usePrima: true }; }
+  renderVals() {
+    const { km, price: P, prima, usePrima } = this.state;
+    const fmt = v => '$ ' + Math.round(v).toLocaleString('es-CO');
+    const digits = e => parseInt(String(e.target.value).replace(/\D/g, ''), 10) || 0;
+    const down = Math.round(P * 0.3), have = 12000000, save = 1300000;
+    const r = Math.pow(1.0935, 1 / 12) - 1;
+    const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    let b = have + (usePrima ? prima : 0), m = 0;
+    while (b < down && m < 240) { m++; b = b * (1 + r) + save; const mi = (11 + m) % 12; if (usePrima && (mi === 5 || mi === 11)) b += prima; }
+    const idx = 11 + m, date = months[idx % 12] + ' de ' + (2026 + Math.floor(idx / 12));
+    const when = m === 0 ? 'Con la prima de diciembre ya completas la cuota inicial.' : (usePrima ? 'Con tu ahorro del plan y las primas la completas en ' : 'Con $ 1.300.000 al mes en Nu, sin primas, la completas en ') + date + '.';
+    const haveNow = have + (usePrima ? prima : 0);
+    const pct = down ? Math.min(100, Math.round(haveNow / down * 100)) : 100;
+    const items = [
+      { name: 'Gasolina', v: km / 55 * 16251, meta: 'Unos 55 km por galón en ciudad' },
+      { name: 'Seguro todo riesgo', v: P * 0.03 / 12, meta: '≈ 3% del valor al año · cotizar' },
+      { name: 'SOAT', v: 66067, meta: '$ 792.800 al año · camioneta < 1.500 cc' },
+      { name: 'Impuesto vehicular', v: P * 0.01 / 12, meta: '≈ 1% del valor con beneficio híbrido' },
+      { name: 'Mantenimiento', v: 100000, meta: 'Revisión anual ≈ $ 1.200.000' },
+      { name: 'Llantas', v: 77778, meta: 'Juego rin 18" ≈ $ 2.800.000 cada 3 años' },
+      { name: 'Parqueaderos, peajes y lavado', v: 150000, meta: 'Ajústalo a tu uso' }
+    ];
+    return {
+      km: km.toLocaleString('es-CO'), usePrima,
+      priceText: fmt(P), primaText: fmt(prima),
+      onPrice: e => this.setState({ price: digits(e) }),
+      onPrima: e => this.setState({ prima: digits(e) }),
+      togglePrima: () => this.setState({ usePrima: !usePrima }),
+      track: 'width:51px;height:31px;border-radius:16px;border:0;padding:2px;flex:none;display:flex;' + (usePrima ? 'background:#16A34A;justify-content:flex-end' : 'background:#D1D5DB;justify-content:flex-start'),
+      down: fmt(down), haveNow: fmt(haveNow), missing: fmt(Math.max(0, down - haveNow)), pctLabel: pct + '%', when,
+      barStyle: 'width:' + pct + '%;height:100%;background:#5EEAD4;border-radius:5px',
+      costs: items.map(i => ({ name: i.name, meta: i.meta, amount: fmt(i.v) })),
+      total: fmt(items.reduce((a, c) => a + c.v, 0)),
+      less: () => this.setState({ km: Math.max(200, km - 200) }),
+      more: () => this.setState({ km: Math.min(4000, km + 200) })
+    };
+  }
+}
+</script>
+</body>
+</html>

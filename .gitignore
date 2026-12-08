@@ -1,0 +1,12 @@
+*.zip
+datos/
+*.csv
+.build/
+DerivedData/
+xcuserdata/
+.DS_Store
+.superpowers/
+Cuentia.xcodeproj/
+
+# Lo genera XcodeGen desde project.yml (llaves del Info.plist de la app)
+Cuentia/Info.plist

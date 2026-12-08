@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador de crédito del carro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+button{font-family:inherit;cursor:pointer}
+.num{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-0.02em}
+</style>
+</helmet>
+<div style="width:390px;height:1100px;position:relative;overflow:hidden;background:#F3F4F6;font-family:Inter,system-ui,sans-serif;color:#111827;box-sizing:border-box">
+<div style="padding:40px 20px 24px;display:flex;flex-direction:column;gap:10px">
+
+<a href="MiCarro.dc.html" style="height:44px;display:flex;align-items:center;gap:4px;font-size:16px;color:#0F766E;font-weight:500;align-self:flex-start"><span aria-hidden="true" style="font-size:22px">‹</span> Mi carro</a>
+<h1 style="margin:-6px 0 0;font-size:28px;font-weight:700">Simular crédito</h1>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px">Precio del carro<input value="{{priceText}}" onChange="{{onPrice}}" inputmode="numeric" aria-label="Precio del carro" class="num" style="width:160px;height:38px;border-radius:10px;border:1px solid #D1D5DB;background:#F9FAFB;color:#111827;font-size:16px;font-weight:600;text-align:right;padding:0 10px;box-sizing:border-box"></label>
+<div style="font-size:13px;font-weight:600;color:#374151">Cuota inicial</div>
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:6px">
+<sc-for list="{{downs}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+<div style="font-size:13px;font-weight:600;color:#374151">Plazo</div>
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:6px">
+<sc-for list="{{terms}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;padding-top:8px;border-top:1px solid #F3F4F6">
+<div><div style="font-size:12px;color:#4B5563">Pones de inicial</div><div class="num" style="font-size:17px;font-weight:700">{{down}}</div></div>
+<div><div style="font-size:12px;color:#4B5563">Vas a financiar</div><div class="num" style="font-size:17px;font-weight:700">{{fin}}</div></div>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:15px;font-weight:600">Opciones encontradas</div><div style="font-size:12px;color:#4B5563">Toca una para elegirla</div></div>
+<div style="background:#fff;border-radius:18px;border:1px solid #E5E7EB;overflow:hidden">
+<sc-for list="{{banks}}" as="b" hint-placeholder-count="5">
+<button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.style}}">
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">{{b.name}}</span><span style="display:block;font-size:12px;color:#4B5563">{{b.meta}}</span></span>
+<span style="text-align:right"><span class="num" style="display:block;font-size:15px;font-weight:700">{{b.cuota}}</span><span style="display:block;font-size:11px;color:#4B5563">intereses {{b.interest}}</span></span>
+</button>
+</sc-for>
+</div>
+
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="flex:1"><div style="font-size:14px;font-weight:600">Abonar las primas al crédito</div><div style="font-size:12px;color:#4B5563">{{primaLabel}} en junio y diciembre · baja la cuota</div></div>
+<button onClick="{{togglePrima}}" role="switch" aria-checked="{{usePrima}}" aria-label="Abonar las primas al crédito" style="{{track}}"><span style="width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></button>
+</div>
+<sc-if value="{{usePrima}}" hint-placeholder-val="{{true}}">
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
+<sc-for list="{{years}}" as="y" hint-placeholder-count="3">
+<div style="background:#F0FDFA;border-radius:10px;padding:6px 8px"><div style="font-size:11px;color:#115E59">{{y.label}}</div><div class="num" style="font-size:13px;font-weight:700;color:#134E4A">{{y.cuota}}</div></div>
+</sc-for>
+</div>
+<div style="font-size:13px;color:#065F46;font-weight:600">{{primaResult}}</div>
+</sc-if>
+</div>
+
+<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:5px">
+<div style="font-size:13px;font-weight:600;color:#7C2D12">Con {{bankName}}, el primer año</div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#7C2D12"><span>Cuota + costo de tenerlo</span><span class="num" style="font-weight:700">{{monthly}}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#7C2D12"><span>Tu ahorro al mes con el plan</span><span class="num" style="font-weight:700">$ 1.300.000</span></div>
+<div style="font-size:13px;font-weight:700;color:#9A3412">{{gapLabel}}</div>
+</div>
+
+<div style="font-size:12px;color:#4B5563;line-height:1.4;padding:0 4px">Supone que compras en julio de 2027 y la primera prima abonada es la de diciembre de 2027. Tasas de oct 2026 (Superfinanciera) salvo Sufi híbridos (sitio no oficial). Súmale ≈ $ 2.000.000 de matrícula.</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pct: 30, n: 60, price: 112_000_000, bank: 1, usePrima: true, prima: 3250000 }; }
+  renderVals() {
+    const { pct, n, price: P, bank, usePrima, prima } = this.state;
+    const save = 1300000;
+    const run = 1000 / 55 * 16251 + P * 0.03 / 12 + 792800 / 12 + P * 0.01 / 12 + 100000 + 2800000 / 36 + 150000;
+    const down = Math.round(P * pct / 100), fin = P - down;
+    const fmt = v => '$ ' + Math.round(v).toLocaleString('es-CO');
+    const rate = ea => Math.pow(1 + ea, 1 / 12) - 1;
+    const pmt = (F, i, k) => k <= 0 || F <= 0 ? 0 : F * i / (1 - Math.pow(1 + i, -k));
+    const B = [
+      { name: 'Sufi Bancolombia · híbridos', ea: 0.1362, meta: 'Desde 13,62% EA · solo carro nuevo' },
+      { name: 'Bancolombia', ea: 0.1837, meta: '18,37% EA promedio' },
+      { name: 'Davivienda', ea: 0.1945, meta: '19,45% EA promedio' },
+      { name: 'BBVA', ea: 0.2032, meta: '20,32% EA promedio' },
+      { name: 'Promedio del mercado', ea: 0.2095, meta: '20,95% EA' }
+    ];
+    const banks = B.map((b, k) => {
+      const c = pmt(fin, rate(b.ea), n), on = bank === k;
+      return { name: b.name, meta: b.meta, cuota: fmt(c), interest: fmt(c * n - fin), on,
+        pick: () => this.setState({ bank: k }),
+        style: 'width:100%;display:flex;align-items:center;gap:12px;padding:9px 16px;border:0;border-bottom:1px solid #F3F4F6;text-align:left;color:#111827;font-family:inherit;' + (on ? 'background:#ECFDF5;box-shadow:inset 4px 0 0 #0F766E' : 'background:#fff') };
+    });
+    const i = rate(B[bank].ea);
+    let bal = fin, c = pmt(fin, i, n), paidInt = 0;
+    const yearly = [];
+    for (let k = 1; k <= n && bal > 0.5; k++) {
+      if ((k - 1) % 12 === 0) yearly.push(c);
+      const it = bal * i; paidInt += it; bal -= (c - it);
+      const month = (6 + k) % 12;
+      if (usePrima && (month === 5 || month === 11) && bal > 0) { bal -= Math.min(prima, bal); c = pmt(bal, i, n - k); }
+    }
+    const baseInt = pmt(fin, i, n) * n - fin;
+    const years = yearly.slice(0, 6).map((v, k) => ({ label: 'Año ' + (k + 1), cuota: fmt(v) }));
+    const lastPaid = yearly.length;
+    const primaResult = 'Te ahorras ' + fmt(baseInt - paidInt) + ' en intereses' + (lastPaid < Math.ceil(n / 12) ? ' y terminas antes' : '') + '.';
+    const monthly = pmt(fin, i, n) + run, gap = save - monthly;
+    const chip = on => 'height:38px;border-radius:12px;font-size:13px;font-weight:600;' + (on ? 'background:#111827;color:#fff;border:0' : 'background:#fff;color:#374151;border:1px solid #D1D5DB');
+    return {
+      priceText: fmt(P),
+      onPrice: e => { const v = parseInt(String(e.target.value).replace(/\D/g, ''), 10) || 0; this.setState({ price: v }); },
+      down: fmt(down), fin: fmt(fin), banks, bankName: B[bank].name, monthly: fmt(monthly),
+      gapLabel: gap >= 0 ? 'Te sobran ' + fmt(gap) + ' al mes' : 'Te faltan ' + fmt(-gap) + ' al mes; con las primas la cuota baja desde el segundo año',
+      usePrima, years, primaResult, primaLabel: fmt(prima),
+      togglePrima: () => this.setState({ usePrima: !usePrima }),
+      track: 'width:51px;height:31px;border-radius:16px;border:0;padding:2px;flex:none;display:flex;' + (usePrima ? 'background:#16A34A;justify-content:flex-end' : 'background:#D1D5DB;justify-content:flex-start'),
+      downs: [20, 30, 40, 50].map(v => ({ label: v + '%', pick: () => this.setState({ pct: v }), style: chip(pct === v) })),
+      terms: [36, 48, 60, 72].map(v => ({ label: v + ' m', pick: () => this.setState({ n: v }), style: chip(n === v) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

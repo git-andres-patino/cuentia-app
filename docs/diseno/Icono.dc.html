@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ícono de Cuentia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:1100px;position:relative;overflow:hidden;background:#F3F4F6;font-family:Inter,system-ui,sans-serif;color:#111827;box-sizing:border-box">
+<div style="padding:40px 20px 24px;display:flex;flex-direction:column;gap:14px">
+
+<div>
+<h1 style="margin:0;font-size:28px;font-weight:700">Ícono de Cuentia</h1>
+<div style="font-size:13px;color:#4B5563;margin-top:2px">Toca una opción para verla en tu pantalla de inicio</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+
+<button onClick="{{pickA}}" aria-pressed="{{onA}}" style="{{cardA}}">
+<svg width="104" height="104" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0F3D3A"/></linearGradient></defs><rect width="100" height="100" rx="22.4" fill="url(#ga)"/><path d="M69.9 33.3 A26 26 0 1 0 69.9 66.7" fill="none" stroke="#5EEAD4" stroke-width="10" stroke-linecap="round"/><rect x="38" y="54" width="6" height="10" rx="2" fill="#fff"/><rect x="47" y="47" width="6" height="17" rx="2" fill="#fff"/><rect x="56" y="40" width="6" height="24" rx="2" fill="#fff"/><path d="M78 15 Q79 23 87 24 Q79 25 78 33 Q77 25 69 24 Q77 23 78 15Z" fill="#fff"/></svg>
+<div style="font-size:14px;font-weight:700">A · La C que crece</div>
+<div style="font-size:12px;color:#4B5563;line-height:1.3">C de Cuentia, barras de tus cuentas y la chispa de la IA</div>
+<div style="font-size:11px;font-weight:700;color:#0F766E">MI RECOMENDADO</div>
+</button>
+
+<button onClick="{{pickB}}" aria-pressed="{{onB}}" style="{{cardB}}">
+<svg width="104" height="104" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.4" fill="#0F766E"/><circle cx="50" cy="50" r="28" fill="#fff"/><path d="M37 51 L46 60 L64 41" fill="none" stroke="#0F766E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="font-size:14px;font-weight:700">B · El chulito</div>
+<div style="font-size:12px;color:#4B5563;line-height:1.3">Cuentas al día: el chulito de tus gastos fijos</div>
+</button>
+
+<button onClick="{{pickC}}" aria-pressed="{{onC}}" style="{{cardC}}">
+<svg width="104" height="104" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.4" fill="#0F172A"/><rect x="24" y="54" width="13" height="22" rx="3.5" fill="#5EEAD4"/><rect x="43.5" y="42" width="13" height="34" rx="3.5" fill="#5EEAD4"/><rect x="63" y="28" width="13" height="48" rx="3.5" fill="#5EEAD4"/><path d="M33 17 Q34 24 41 25 Q34 26 33 33 Q32 26 25 25 Q32 24 33 17Z" fill="#FDBA74"/></svg>
+<div style="font-size:14px;font-weight:700">C · Barras y chispa</div>
+<div style="font-size:12px;color:#4B5563;line-height:1.3">Oscuro y directo, igual al de las notificaciones</div>
+</button>
+
+<button onClick="{{pickD}}" aria-pressed="{{onD}}" style="{{cardD}}">
+<svg width="104" height="104" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.4" fill="#0F3D3A"/><circle cx="50" cy="50" r="30" fill="#FBBF24"/><circle cx="50" cy="50" r="24" fill="none" stroke="#D97706" stroke-width="2"/><path d="M59.2 40.8 A13 13 0 1 0 59.2 59.2" fill="none" stroke="#92400E" stroke-width="7" stroke-linecap="round"/></svg>
+<div style="font-size:14px;font-weight:700">D · La moneda</div>
+<div style="font-size:12px;color:#4B5563;line-height:1.3">Una moneda con la C: plata, sin rodeos</div>
+</button>
+
+</div>
+
+<div style="border-radius:24px;padding:22px 18px 16px;background:linear-gradient(160deg,#7C3AED 0%,#DB2777 55%,#F59E0B 100%)">
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px;justify-items:center">
+<sc-for list="{{home}}" as="h" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;align-items:center;gap:5px;width:64px">
+<sc-if value="{{h.isA}}" hint-placeholder-val="{{false}}"><svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ga2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0F3D3A"/></linearGradient></defs><rect width="100" height="100" rx="22.4" fill="url(#ga2)"/><path d="M69.9 33.3 A26 26 0 1 0 69.9 66.7" fill="none" stroke="#5EEAD4" stroke-width="10" stroke-linecap="round"/><rect x="38" y="54" width="6" height="10" rx="2" fill="#fff"/><rect x="47" y="47" width="6" height="17" rx="2" fill="#fff"/><rect x="56" y="40" width="6" height="24" rx="2" fill="#fff"/><path d="M78 15 Q79 23 87 24 Q79 25 78 33 Q77 25 69 24 Q77 23 78 15Z" fill="#fff"/></svg></sc-if>
+<sc-if value="{{h.isB}}" hint-placeholder-val="{{false}}"><svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.4" fill="#0F766E"/><circle cx="50" cy="50" r="28" fill="#fff"/><path d="M37 51 L46 60 L64 41" fill="none" stroke="#0F766E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+<sc-if value="{{h.isC}}" hint-placeholder-val="{{false}}"><svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.4" fill="#0F172A"/><rect x="24" y="54" width="13" height="22" rx="3.5" fill="#5EEAD4"/><rect x="43.5" y="42" width="13" height="34" rx="3.5" fill="#5EEAD4"/><rect x="63" y="28" width="13" height="48" rx="3.5" fill="#5EEAD4"/><path d="M33 17 Q34 24 41 25 Q34 26 33 33 Q32 26 25 25 Q32 24 33 17Z" fill="#FDBA74"/></svg></sc-if>
+<sc-if value="{{h.isD}}" hint-placeholder-val="{{false}}"><svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22.4" fill="#0F3D3A"/><circle cx="50" cy="50" r="30" fill="#FBBF24"/><circle cx="50" cy="50" r="24" fill="none" stroke="#D97706" stroke-width="2"/><path d="M59.2 40.8 A13 13 0 1 0 59.2 59.2" fill="none" stroke="#92400E" stroke-width="7" stroke-linecap="round"/></svg></sc-if>
+<sc-if value="{{h.isOther}}" hint-placeholder-val="{{true}}"><div style="{{h.tile}}"></div></sc-if>
+<div style="font-size:11px;color:#fff;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.35)">{{h.label}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="font-size:12px;color:#4B5563;line-height:1.45;padding:0 4px">El ícono final se hace en 1024 × 1024 px con versión clara, oscura y tintada (iOS 18+). Puedo mezclar ideas, por ejemplo la C de la A con los colores de la D.</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pick: 'A' }; }
+  renderVals() {
+    const p = this.state.pick;
+    const card = id => 'display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 10px;border-radius:18px;background:#fff;' + (p === id ? 'border:2px solid #0F766E;box-shadow:0 2px 8px rgba(15,118,110,.18)' : 'border:2px solid #E5E7EB');
+    const tile = c => 'width:60px;height:60px;border-radius:13.4px;background:' + c;
+    const others = [['Fotos', '#F9FAFB'], ['Bancolombia', '#FDE047'], ['Nu', '#7C3AED'], ['Mapas', '#BBF7D0'], ['WhatsApp', '#22C55E'], ['Nequi', '#DB2777'], ['Gmail', '#FFFFFF']];
+    const home = [];
+    others.slice(0, 5).forEach(([label, c]) => home.push({ label, isOther: true, isA: false, isB: false, isC: false, isD: false, tile: tile(c) }));
+    home.push({ label: 'Cuentia', isOther: false, isA: p === 'A', isB: p === 'B', isC: p === 'C', isD: p === 'D', tile: '' });
+    others.slice(5).forEach(([label, c]) => home.push({ label, isOther: true, isA: false, isB: false, isC: false, isD: false, tile: tile(c) }));
+    return {
+      pickA: () => this.setState({ pick: 'A' }), pickB: () => this.setState({ pick: 'B' }),
+      pickC: () => this.setState({ pick: 'C' }), pickD: () => this.setState({ pick: 'D' }),
+      onA: p === 'A', onB: p === 'B', onC: p === 'C', onD: p === 'D',
+      cardA: card('A'), cardB: card('B'), cardC: card('C'), cardD: card('D'), home
+    };
+  }
+}
+</script>
+</body>
+</html>
